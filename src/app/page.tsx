@@ -1,152 +1,187 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
-const screenshots = [
+const phoneScreens = [
   {
     src: "/UI/home.jpg",
-    alt: "EU Work Support home screen",
-    title: "Explore useful guidance",
-    description:
-      "Start with a clean mobile dashboard that helps users find the most relevant work and visa information quickly.",
-    accent: "from-sky-500/20 to-cyan-400/10",
+    alt: "EU Work Support home dashboard",
+    className:
+      "left-1/2 top-3 z-10 w-[40%] -translate-x-1/2 rotate-0 sm:w-[34%]",
+    priority: true,
   },
   {
     src: "/UI/search.jpg",
-    alt: "EU Work Support search screen",
-    title: "Search by country",
-    description:
-      "Help users filter and compare European destinations without feeling lost in long lists or scattered resources.",
-    accent: "from-indigo-500/20 to-violet-400/10",
+    alt: "EU Work Support country search results",
+    className:
+      "left-5 top-[27%] z-20 w-[42%] -rotate-7 sm:left-8 sm:w-[36%]",
+    priority: false,
   },
   {
     src: "/UI/single_country.jpg",
-    alt: "EU Work Support country details screen",
-    title: "Read country details",
-    description:
-      "Show focused country guidance with practical next steps around visas, work expectations, and relocation planning.",
-    accent: "from-emerald-500/20 to-teal-400/10",
+    alt: "EU Work Support France guidance screen",
+    className:
+      "right-5 top-[30%] z-30 w-[42%] rotate-6 sm:right-8 sm:w-[36%]",
+    priority: false,
   },
+];
+
+const benefitCards = [
+  {
+    title: "Country guidance",
+    description:
+      "Focused pages help users compare destinations, work expectations, and relocation details without jumping between scattered sources.",
+  },
+  {
+    title: "Visa support",
+    description:
+      "Document checklists and practical next steps keep important application details clear before users make a move.",
+  },
+  {
+    title: "Save and revisit",
+    description:
+      "Users can return to promising countries and planning details when they are ready to compare options again.",
+  },
+];
+
+const stats = [
+  { value: "3", label: "core mobile flows" },
+  { value: "29+", label: "European countries" },
+  { value: "4 docs", label: "typical checklists" },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 pb-16 pt-6 sm:px-8 lg:px-10">
-        <nav className="sticky top-0 z-10 mb-10 flex items-center justify-between rounded-full border border-white/70 bg-white/85 px-5 py-4 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.55)] backdrop-blur md:px-6">
-          <Link href="/" className="text-sm font-semibold tracking-[0.18em] text-slate-900 uppercase">
+    <main className="relative min-h-screen w-full max-w-full overflow-hidden bg-[linear-gradient(135deg,#f8fbff_0%,#eef7ff_38%,#f7f3ff_70%,#fffaf3_100%)] text-slate-950">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_circle_at_78%_18%,rgba(56,189,248,0.22),transparent_56%),radial-gradient(720px_circle_at_12%_72%,rgba(99,102,241,0.14),transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-white/45" />
+
+      <header className="fixed inset-x-0 top-5 z-50 px-5 sm:px-8 lg:px-10">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border border-white/80 bg-white/75 px-4 py-3 shadow-[0_22px_70px_-42px_rgba(15,23,42,0.65)] backdrop-blur-xl sm:px-6">
+          <Link
+            href="/"
+            className="min-w-0 text-[0.64rem] font-bold uppercase tracking-[0.14em] text-slate-900 sm:text-sm sm:tracking-[0.28em]"
+          >
             EU Work Support
           </Link>
           <Link
             href="/sign-up"
-            className="inline-flex items-center rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-slate-950 px-4 text-xs font-semibold text-[#f8fafc] shadow-[0_14px_34px_-20px_rgba(15,23,42,0.9)] transition hover:-translate-y-0.5 hover:bg-slate-800 sm:px-5 sm:text-sm"
+            style={{ color: "#f8fafc" }}
           >
-            Request Access
+            <span className="sm:hidden">Access</span>
+            <span className="hidden sm:inline">Request Access</span>
           </Link>
         </nav>
+      </header>
 
-        <section className="grid flex-1 items-center gap-16 pb-10 pt-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col overflow-hidden px-5 py-5 sm:px-8 lg:px-10">
+        <section className="grid flex-1 items-center gap-12 pb-12 pt-36 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:pb-8 lg:pt-32">
           <div className="max-w-2xl">
-            <div className="mb-6 inline-flex rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-medium text-sky-700">
-              Mobile-first support for work, visa, and country discovery
+            <div className="inline-flex max-w-full rounded-full border border-sky-200/80 bg-white/65 px-4 py-2 text-sm font-semibold text-sky-700 shadow-sm backdrop-blur">
+              Mobile-first support for European work planning
             </div>
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-              Explore European work opportunities with practical guidance in one app.
+
+            <h1 className="mt-7 max-w-[21rem] text-3xl font-semibold leading-[1.05] tracking-tight text-slate-950 sm:max-w-3xl sm:text-6xl sm:leading-[0.96] lg:text-7xl">
+              Find the European work path that fits your next move.
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">
-              EU Work Support is a mobile-first application that helps users explore European work, visa, and country guidance. The app keeps key details easy to browse, compare, and revisit before users make a relocation decision.
+
+            <p className="mt-6 max-w-[21rem] text-base leading-7 text-slate-600 sm:max-w-2xl sm:text-xl sm:leading-8">
+              EU Work Support brings country details, visa checklists, and
+              relocation guidance into a clean mobile experience so users can
+              browse, compare, and revisit decisions with confidence.
             </p>
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/sign-up"
-                className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3 text-base font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-slate-950 px-7 text-base font-semibold text-[#f8fafc] shadow-[0_18px_38px_-22px_rgba(15,23,42,0.9)] transition hover:-translate-y-0.5 hover:bg-slate-800"
+                style={{ color: "#f8fafc" }}
               >
                 Request Access
               </Link>
-              <a
-                href="#screenshots"
-                className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-base font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-              >
-                View Screens
-              </a>
             </div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-sm font-semibold text-slate-950">Country guidance</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Browse country-specific pages that turn scattered information into a clearer next step.
-                </p>
-              </div>
-              <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-sm font-semibold text-slate-950">Visa support</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Keep visa and work-entry guidance in a mobile layout that feels easier to scan.
-                </p>
-              </div>
-              <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-sm font-semibold text-slate-950">Save and revisit</p>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  Help users return to promising countries and planning details without starting over.
-                </p>
-              </div>
+            <div className="mt-9 grid max-w-xl grid-cols-3 gap-2 sm:gap-3">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-lg border border-white/80 bg-white/60 p-3 shadow-sm backdrop-blur sm:p-4"
+                >
+                  <p className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-[0.64rem] font-medium uppercase leading-4 tracking-[0.12em] text-slate-500 sm:text-xs sm:leading-5 sm:tracking-[0.14em]">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="relative">
-            <div className="absolute inset-x-8 top-10 h-64 rounded-full bg-gradient-to-r from-sky-300/25 via-indigo-300/25 to-emerald-300/25 blur-3xl" />
-            <div className="relative grid gap-5 sm:grid-cols-3 lg:gap-4">
-              {screenshots.map((screenshot, index) => (
-                <article
-                  key={screenshot.src}
-                  className={`relative overflow-hidden rounded-[2rem] border border-white/80 bg-white p-3 shadow-[0_24px_60px_-34px_rgba(15,23,42,0.6)] ${
-                    index === 1 ? "sm:translate-y-8" : ""
-                  }`}
-                >
-                  <div
-                    className={`absolute inset-x-5 top-5 h-24 rounded-full bg-gradient-to-r ${screenshot.accent} blur-2xl`}
-                  />
-                  <div className="relative overflow-hidden rounded-[1.6rem] border border-slate-200 bg-slate-100">
-                    <Image
-                      src={screenshot.src}
-                      alt={screenshot.alt}
-                      width={1260}
-                      height={2800}
-                      priority={index === 1}
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <div className="relative px-2 pb-2 pt-4">
-                    <h2 className="text-sm font-semibold text-slate-950">
-                      {screenshot.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-6 text-slate-600">
-                      {screenshot.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
+          <div id="screens" className="relative min-h-[480px] lg:min-h-[580px]">
+            <div className="absolute inset-x-12 bottom-10 top-16 rounded-[3rem] border border-white/70 bg-white/45 shadow-[0_42px_120px_-70px_rgba(15,23,42,0.75)] backdrop-blur-md" />
+            <div className="absolute inset-x-16 bottom-0 h-24 rounded-full bg-slate-950/10 blur-3xl" />
+
+            {phoneScreens.map((screen) => (
+              <div
+                key={screen.src}
+                className={`absolute overflow-hidden rounded-[2rem] border-[10px] border-slate-950 bg-slate-950 shadow-[0_34px_70px_-34px_rgba(15,23,42,0.9)] ${screen.className}`}
+              >
+                <Image
+                  src={screen.src}
+                  alt={screen.alt}
+                  width={1260}
+                  height={2800}
+                  priority={screen.priority}
+                  sizes="(max-width: 1024px) 46vw, 320px"
+                  className="h-auto w-full bg-white"
+                />
+              </div>
+            ))}
+
+            <div className="absolute bottom-4 left-4 right-4 z-40 grid gap-3 rounded-lg border border-white/80 bg-white/78 p-4 shadow-[0_24px_70px_-46px_rgba(15,23,42,0.75)] backdrop-blur-xl sm:left-10 sm:right-10 sm:grid-cols-3">
+              <div>
+                <p className="text-sm font-semibold text-slate-950">
+                  Browse
+                </p>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  Start from countries and topics.
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-slate-950">
+                  Compare
+                </p>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  Scan clear results and checklists.
+                </p>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-slate-950">
+                  Decide
+                </p>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  Revisit saved guidance later.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        <section
-          id="screenshots"
-          className="mt-8 rounded-[2rem] border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-8 lg:px-10"
-        >
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
-                Why it works
-              </p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-                Designed for people who need clarity before making a move.
+        <section className="grid gap-4 pb-14 sm:grid-cols-3">
+          {benefitCards.map((card) => (
+            <article
+              key={card.title}
+              className="rounded-lg border border-white/80 bg-white/68 p-5 shadow-sm backdrop-blur"
+            >
+              <h2 className="text-base font-semibold text-slate-950">
+                {card.title}
               </h2>
-            </div>
-            <p className="max-w-xl text-base leading-7 text-slate-600">
-              The app experience stays focused on clear browsing, fast scanning, and practical information architecture so users can move from curiosity to action with less friction.
-            </p>
-          </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                {card.description}
+              </p>
+            </article>
+          ))}
         </section>
       </div>
     </main>

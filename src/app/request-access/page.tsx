@@ -24,7 +24,8 @@ export default async function RequestAccessPage() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-[#f8fafc] transition hover:bg-slate-800"
+            style={{ color: "#f8fafc" }}
           >
             Back to Home
           </Link>
