@@ -12,15 +12,13 @@ const phoneScreens = [
   {
     src: "/UI/search.jpg",
     alt: "EU Work Support country search results",
-    className:
-      "left-5 top-[27%] z-20 w-[42%] -rotate-7 sm:left-8 sm:w-[36%]",
+    className: "left-5 top-[27%] z-20 w-[42%] -rotate-7 sm:left-8 sm:w-[36%]",
     priority: false,
   },
   {
     src: "/UI/single_country.jpg",
     alt: "EU Work Support France guidance screen",
-    className:
-      "right-5 top-[30%] z-30 w-[42%] rotate-6 sm:right-8 sm:w-[36%]",
+    className: "right-5 top-[30%] z-30 w-[42%] rotate-6 sm:right-8 sm:w-[36%]",
     priority: false,
   },
 ];
@@ -141,25 +139,19 @@ export default function Home() {
 
             <div className="absolute bottom-4 left-4 right-4 z-40 grid gap-3 rounded-lg border border-white/80 bg-white/78 p-4 shadow-[0_24px_70px_-46px_rgba(15,23,42,0.75)] backdrop-blur-xl sm:left-10 sm:right-10 sm:grid-cols-3">
               <div>
-                <p className="text-sm font-semibold text-slate-950">
-                  Browse
-                </p>
+                <p className="text-sm font-semibold text-slate-950">Browse</p>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
                   Start from countries and topics.
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-950">
-                  Compare
-                </p>
+                <p className="text-sm font-semibold text-slate-950">Compare</p>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
                   Scan clear results and checklists.
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-950">
-                  Decide
-                </p>
+                <p className="text-sm font-semibold text-slate-950">Decide</p>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
                   Revisit saved guidance later.
                 </p>
